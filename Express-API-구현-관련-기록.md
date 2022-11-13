@@ -9,3 +9,20 @@
   - 다룰 데이터마다 라우터 설정 (api 엔드포인트)
 - app.js 파일
   - router 폴더에서 설정한 라우터를 불러와 최종적인 라우터 설정 ( api start 포인트 부분이 여기서 나뉘는거같다...)
+
+
+## 모든 에러와 오류 기록하기
+- postman 으로 POST api 요청시 계속 에러
+  - 에러메세지에 계속 필수 데이터인 제목, 내용이 없다고 뜬다.
+  - postman post 요청시 raw > json 선택 되어있나 확인 했지만 계속 오류 
+  - console 찍어보니 req.body에 아무것도 안뜸 
+  - 🚩 해결
+    - src > app.js 폴더에서 json parser 을 해줘야한다는 사실을 발견
+    -
+```
+import bodyParser from "body-parser";
+
+app.use(bodyParser.json());
+app.use(bodyParser.urlencoded({extended: true}));
+
+```
