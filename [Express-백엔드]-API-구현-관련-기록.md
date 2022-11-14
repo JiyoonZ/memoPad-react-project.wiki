@@ -18,10 +18,29 @@
   - console 찍어보니 req.body에 아무것도 안뜸 
   - 🚩 해결
     - src > app.js 폴더에서 json parser 을 해줘야한다는 사실을 발견
+    - 정말 무지성으로 백엔드 코드를 작성했구나...
 ```
 import bodyParser from "body-parser";
 
 app.use(bodyParser.json());
 app.use(bodyParser.urlencoded({extended: true}));
 
+```
+
+- 2️⃣ shorId 생성관련
+  - 기존에 자동 생성되는 mongoDB의 _id 값으로 url 에 사용하려고 했으나 너무 길다
+  - 제목이나 내용도 사용자에 따라 유동적이기 때문에 url에 쓰기엔 부적절 하다고 생각 => 짧은 shortId 생성하기
+  - 🚩 해결
+     - <s>nanoid 사용 => CommonJS,ES6 관련 문법에러때문에 버전을 2 로 다운그레이드 => 타입에러등 계속 충돌 </s>
+     - mongoose-sequence 라이브러리 활용 
+
+```
+import mongoose from "mongoose";
+const AutoIncrement = require("mongoose-sequence")(mongoose);
+
+const MemoSchema = new Schema(
+...중략...
+);
+
+MemoSchema.plugin(AutoIncrement, {inc_field: "shortId"});
 ```
